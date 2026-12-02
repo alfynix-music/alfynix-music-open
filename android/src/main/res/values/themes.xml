@@ -1,0 +1,7 @@
+<resources>
+    <style name="MusicLaunch" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/music_launch</item>
+        <item name="android:statusBarColor">#FFFBFC</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

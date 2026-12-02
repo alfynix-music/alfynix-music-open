@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+    id 'org.jetbrains.kotlin.android' version '2.1.20'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.1.20'
+}
+def setting = { name -> groovy.json.JsonOutput.toJson((project.findProperty(name) ?: System.getenv(name) ?: '').toString()) }
+android {
+    namespace 'in.alfynix.music'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'in.alfynix.music.open'; minSdk 26; targetSdk 35; versionCode 1; versionName '2.2-open'
+        ['CATALOG_URL','SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','WEB_PLAYER_URL'].each { name ->
+            buildConfigField 'String', name, setting(name)
+        }
+        manifestPlaceholders = [authScheme: applicationId + '.auth']
+    }
+    sourceSets.main.manifest.srcFile 'AndroidManifest.xml'
+    sourceSets.main.assets.srcDirs = ['../public/demo']
+    signingConfigs {
+        release {
+            if (System.getenv('KEYSTORE')) {
+                storeFile file(System.getenv('KEYSTORE')); storePassword System.getenv('KS_PASS')
+                keyAlias 'alfynix'; keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+    buildTypes.release { signingConfig signingConfigs.release }
+    buildFeatures { compose true; buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation platform('androidx.compose:compose-bom:2025.04.01')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core'
+    implementation 'androidx.media3:media3-exoplayer:1.6.1'
+    implementation 'androidx.media3:media3-session:1.6.1'
+    implementation 'io.coil-kt:coil-compose:2.7.0'
+}

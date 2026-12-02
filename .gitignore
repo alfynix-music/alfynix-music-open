@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+client_secret*.json
+google-services.json
+android/build/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+.vercel/

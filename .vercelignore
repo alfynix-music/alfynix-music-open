@@ -1,0 +1,6 @@
+android/
+supabase/
+dist/
+node_modules/
+.env*
+.git/
